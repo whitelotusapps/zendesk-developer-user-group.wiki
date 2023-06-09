@@ -32,7 +32,7 @@ base64 --decode <BASE64 ENCODED STRING>
 
 - [Epoch Time Converter](https://www.epochconverter.com/)
 
-## Postman Links:
+## Postman Links
 
 - [Setting the Password in Postman for the whole collection](https://developer.zendesk.com/documentation/api-basics/working-with-the-zendesk-apis/exploring-zendesk-apis-with-postman/#:~:text=If%20you're%20using%20basic%20authentication%2C%20enter%20your%20Zendesk%20email,API%20token%20as%20the%20password)
 - [Zendesk API Reference](https://developer.zendesk.com/api-reference)
