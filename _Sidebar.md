@@ -1,1 +1,2 @@
 * [Zendesk Developer User Group](https://usergroups.zendesk.com/developer-user-group/)
+* [Conversations With Zendesk (Podcast)](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/Conversations-with-Zendesk-(Podcast))
