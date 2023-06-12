@@ -6,7 +6,9 @@
 ![YouTube Video Comments](https://img.shields.io/youtube/comments/Q96_h1kbCjE?style=social)
 
 In this comprehensive guide, we explore the nuts and bolts of the Zendesk API, emphasizing the crucial responsibility that comes with using powerful API keys. We break down the concept of an API, its workings, and how these robust interfaces tie systems together. We walk through the process of creating and storing Zendesk API keys in Postman, alongside discussions on base64 encoded strings and their importance in the process.
+
 Postman is utilized throughout the tutorial to offer examples in different programming languages and to manage API endpoints in Zendesk. The guide simplifies understanding JSON objects, illustrating how JSON works and how to extract data from it. We also delve into practical tasks, such as creating a ticket in Zendesk via Postman and managing authorization for an entire collection in Postman.
+
 The video wraps up with exploring the process of using Zendesk to access a list of triggers and other information, with insights on troubleshooting within Zendesk. Interactive Q&A sessions and valuable insights are interspersed throughout to enhance the learning experience.
 
 Outline:
@@ -45,3 +47,6 @@ Outline:
     - Open to questions.
     - Base64 Encoding and Decoding API Key.
     - Pagination in Postman
+
+# Link to Repo
+[ZCLI & Custom App Demo](https://github.com/whitelotusapps/zendesk-developer-user-group/tree/main/Meetings/2023-04-28%20-%20ZCLI%20and%20Custom%20App%20Demo)
