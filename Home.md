@@ -12,7 +12,7 @@
 
 ### [2023-04-28 - Zendesk Developer User Group - ZCLI and Custom App Demo](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-04-28-Zendesk-Developer-User-Group-ZCLI-&-Custom-App-Demo)
   - [YouTube Replay](https://www.youtube.com/watch?v=Q96_h1kbCjE)
-  - [Transcript PDF](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-03-31%20-%20Initial%20Meeting/Meeting%20Transcript/2023-03-31%20-%20Zendesk%20Developer%20User%20Group%20-%20Initial%20Meeting.pdf)
+  - [Repo: ZCLI & Custom App Demo](https://github.com/whitelotusapps/zendesk-developer-user-group/tree/main/Meetings/2023-04-28%20-%20ZCLI%20and%20Custom%20App%20Demo)
 
 ***
 
