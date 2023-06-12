@@ -1,5 +1,7 @@
 # Welcome to the Zendesk Developer User Group Wiki!
 
+![GitHub last commit](https://img.shields.io/github/last-commit/whitelotusapps/zendesk-developer-user-group)
+
 ***
 
 ### [2023-03-31 - Zendesk Developer User Group - Initial Meeting](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-03-31---Zendesk-Developer-User-Group---Initial-Meeting)
@@ -23,4 +25,3 @@
 
 ***
 
-![GitHub last commit](https://img.shields.io/github/last-commit/whitelotusapps/zendesk-developer-user-group)
