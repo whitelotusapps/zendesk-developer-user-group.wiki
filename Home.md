@@ -23,3 +23,4 @@
 
 ***
 
+![GitHub last commit](https://img.shields.io/github/last-commit/whitelotusapps/zendesk-developer-user-group)
