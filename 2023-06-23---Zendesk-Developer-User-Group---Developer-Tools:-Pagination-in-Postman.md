@@ -198,7 +198,7 @@ We're almost ready to run the folder! Before we run the folder, we are going to 
 
 ***
 
-## Educational Notes:
+## Educational Notes
 It is important to note that the jsonData.**ticket_fields** and jsonData.**users** represent the parent key that is within the JSON response that is returned by Zendesk. The same is true reading the jsonData.**links.next** - when we are checking to see if there is another page of results.
 
 For example, when one executes an API call to this Zendesk endpoint: ```/api/v2/ticket_fields?page[size]=100```
