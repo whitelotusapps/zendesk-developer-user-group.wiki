@@ -5,6 +5,8 @@ NOTES:
 
 - Subsequently, I have [released a Streamlit app](https://github.com/whitelotusapps/postman_json_to_csv) that allows one to copy and paste the final results that are collected in Postman, paste them into the app, select which keys you wish to have exported, and export those keys to a CSV file.
 
+***
+
 ## Postman Setup
 
 1. Create a new folder inside of Postman, and feel free to call it whatever you would like
@@ -63,7 +65,7 @@ NOTES:
 	// We store the JSON object into the "Results" global variable
 	pm.globals.set('Results', JSON.stringify(body));
 	```
-6. Click the **Save** button in the upper right hand corner for this request:
+5. Click the **Save** button in the upper right hand corner for this request:
 
     ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/03%20-%202023-06-23%20-%20Postman%20Setup%20-%20Initial%20Request%20-%20Save%20Button.png)
 
@@ -93,6 +95,10 @@ NOTES:
 	// If the above condition is true, then this means that there IS a subsequent page of results
 	// We first set a global variable called "nextRequestUrl", and we set the value of that variable to the URL of the next page of results
 	pm.globals.set('nextRequestUrl', jsonData.links.next);
+
+	// The below line is used to create a pause between API requests. This may be neccessary if API rate limits are a concern.
+	// The time is measured in milliseconds
+	// setTimeout(function(){}, 1500);
 
 	// We then tell Postman to set the next API request to "NextRequest", which is a variable that we use within Postman, and it is used in the second API call within the folder.
 	postman.setNextRequest('NextRequest');
@@ -134,9 +140,16 @@ NOTES:
 	pm.globals.set('Results', JSON.stringify(results));
 	```
 
+8. Click the **Save** button in the upper right hand corner for this request:
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/06%20-%202023-06-23%20-%20Postman%20Setup%20-%20NextRequest%20-%20Save%20Button.png)
 
 
+***
 
+## Running the Folder
+
+Now that we have these two requests setup and configured, we are ready to run them.
 ***
 
 ## Educational Notes:
