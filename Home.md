@@ -25,3 +25,9 @@
 
 ***
 
+### [2023-06-23 - Zendesk Developer User Group - Developer Tools: Pagination in Postman](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-05-26-Zendesk-Developer-User-Group-Developer-Tools-Postman)
+  - [Postman Setup](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-06-23---Zendesk-Developer-User-Group---Developer-Tools:-Pagination-in-Postman#postman-setup)
+  - [Clearing the Postman Console](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-06-23---Zendesk-Developer-User-Group---Developer-Tools:-Pagination-in-Postman#clearing-the-postman-console)
+  - [Running the Folder](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-06-23---Zendesk-Developer-User-Group---Developer-Tools:-Pagination-in-Postman#running-the-folder)
+  - [Educational Notes](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-06-23---Zendesk-Developer-User-Group---Developer-Tools:-Pagination-in-Postman#educational-notes)
+
