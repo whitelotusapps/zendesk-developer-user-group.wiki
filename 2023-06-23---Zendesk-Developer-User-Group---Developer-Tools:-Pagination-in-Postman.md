@@ -140,7 +140,7 @@ NOTES:
 ***
 
 ## Educational Notes:
-It is important to note that the jsonData.**ticket_fields** and jsonData.**users** represent the parent key that is within the JSON response that is returned by Zendesk.
+It is important to note that the jsonData.**ticket_fields** and jsonData.**users** represent the parent key that is within the JSON response that is returned by Zendesk. The same is true reading the jsonData.**links.next** - when we are checking to see if there is another page of results.
 
 For example, when one executes an API call to this Zendesk endpoint: ```/api/v2/ticket_fields?page[size]=100```
 
@@ -224,6 +224,70 @@ With the results looking similar to below, and note how "**users**" is the paren
                 "test_user_dropdown": null
             }
         }
+```
+
+Lastly, for jsonData.**links.next**, see the below example JSON response from a Postman API request. 
+
+Notice how "**links**" is at the same "level" as "**users**". This is why we can access these data elements in these ways: jsonData.**users** and jsonData.**links.next**.
+
+```
+{
+    "users": [
+        {
+            "id": 411939142392,
+            "url": "https://d3v-kairosnature.zendesk.com/api/v2/users/411939142392.json",
+            "name": "Test Account 3",
+            "email": "testaccount3@example.org",
+            "created_at": "2021-03-01T19:12:31Z",
+            "updated_at": "2023-04-19T04:46:02Z",
+            "time_zone": "America/Chicago",
+            "iana_time_zone": "America/Chicago",
+            "phone": "123-456-7890",
+            "shared_phone_number": false,
+            "photo": null,
+            "locale_id": 1,
+            "locale": "en-US",
+            "organization_id": 361348845551,
+            "role": "end-user",
+            "verified": true,
+            "external_id": null,
+            "tags": [],
+            "alias": "",
+            "active": true,
+            "shared": false,
+            "shared_agent": false,
+            "last_login_at": "2022-04-23T17:00:30Z",
+            "two_factor_auth_enabled": false,
+            "signature": null,
+            "details": "",
+            "notes": "",
+            "role_type": null,
+            "custom_role_id": null,
+            "moderator": false,
+            "ticket_restriction": "requested",
+            "only_private_comments": false,
+            "restricted_agent": true,
+            "suspended": false,
+            "default_group_id": null,
+            "report_csv": false,
+            "user_fields": {
+                "lldata_user_field": null,
+                "lv_unread_tickets_data": null,
+                "test_user_dropdown": null
+            }
+        },
+		... many more user objects ...
+    ],
+    "meta": {
+        "has_more": true,
+        "after_cursor": "eyJvIjoiaWQiLCJ2IjoiYVkzYkFqTnVEd0FBIn0=",
+        "before_cursor": "eyJvIjoiaWQiLCJ2IjoiYWZoNmZPbGZBQUFBIn0="
+    },
+    "links": {
+        "prev": "https://d3v-kairosnature.zendesk.com/api/v2/users?page%5Bbefore%5D=eyJvIjoiaWQiLCJ2IjoiYWZoNmZPbGZBQUFBIn0%3D&page%5Bsize%5D=100",
+        "next": "https://d3v-kairosnature.zendesk.com/api/v2/users?page%5Bafter%5D=eyJvIjoiaWQiLCJ2IjoiYVkzYkFqTnVEd0FBIn0%3D&page%5Bsize%5D=100"
+    }
+}
 ```
 
 ***
