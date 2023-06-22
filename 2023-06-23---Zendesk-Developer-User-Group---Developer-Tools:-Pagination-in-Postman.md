@@ -76,7 +76,11 @@ NOTES:
     ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/04%20-%202023-06-23%20-%20Postman%20Setup%20-%20NextRequest%20-%20Name%20and%20URL.png)
 
 7. Next, click on the "**Tests**" tab, and copy and paste the entire below code block in to the body of the "**Tests**" tab
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/05%20-%202023-06-23%20-%20Postman%20Setup%20-%20NextRequest%20-%20Tests.png)    
+
     Code block for the "**Tests**" tab:
+
 
 	```
 	// We create a constant variable called "jsonDAta" and the value of that variable contains the JSON response from the initial Postman API request.
@@ -181,7 +185,7 @@ With the results looking similar to below, and note how "**users**" is the paren
             "id": 411939142392,
             "url": "https://d3v-kairosnature.zendesk.com/api/v2/users/411939142392.json",
             "name": "Test Account 3",
-            "email": "testaccount3@therealzackolinger.com",
+            "email": "testaccount3@example.org",
             "created_at": "2021-03-01T19:12:31Z",
             "updated_at": "2023-04-19T04:46:02Z",
             "time_zone": "America/Chicago",
