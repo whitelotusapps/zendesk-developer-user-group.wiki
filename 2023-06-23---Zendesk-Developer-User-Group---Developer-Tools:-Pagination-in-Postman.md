@@ -146,10 +146,56 @@ NOTES:
 
 
 ***
+## Clearing the Postman Console
+We're almost ready to run the folder! Before we run the folder, we are going to clear the Postman Console so that it is free of any clutter. This makes it easier to identify the data that we are interested in.
+
+1. Click on **Menu** button inside of Postman
+2. Go to **View**, and then select "**Show Postman Console**"
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/11%20-%202023-06-23%20-%20Run%20Folder%20-%20Show%20Postman%20Console.png)
+
+3. If your console has data in it, click the "**Clear**" button in the upper right hand corner
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/12%20-%202023-06-23%20-%20Run%20Folder%20-%20Console%20with%20Data%20In%20It.png)
+
+4. Once your Postman Console is clear, it should look like this
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/13%20-%202023-06-23%20-%20Run%20Folder%20-%20Console%20without%20Data%20In%20It.png)
+
+5. Keep the Postman Console window open, it will make it easier to access later when we need it.
+ 
+6. Now that your Postman Console is clear, you are ready to run your requests
 
 ## Running the Folder
 
-Now that we have these two requests setup and configured, we are ready to run them.
+1. Right click on the folder you created. In this example, it is the "**Pagination - Test**" folder.
+2. Click on the "**Run Folder**" option
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/07%20-%202023-06-23%20-%20Postman%20Setup%20-%20Run%20Folder.png)
+
+3. Ensure that your settings match the ones below
+    - Specifically ensure that you check the box for "**Persist responses for a session**"
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/08%20-%202023-06-23%20-%20Postman%20Setup%20-%20Run%20Settings.png)
+
+4. Click the orange Run button, in this example it is "**Run Zendesk**"
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/09%20-%202023-06-23%20-%20Postman%20Setup%20-%20Run%20Button.png)
+
+5. You should start to see a screen like the one below, where results are appearing
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/10%20-%202023-06-23%20-%20Postman%20Setup%20-%20Run%20Results.png)
+
+6. Once the run has completed, you can open the Postman Console to obtain the final results.
+    - The final results should be the last large block of data at the end of the console.
+    - Double click on that large block of data to select all of it
+    - Right click on the highlighted block, and then select "**Copy**"
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/14%20-%202023-06-23%20-%20Run%20Folder%20-%20Console%20-%20Copy%20Result%20Data.png)
+
+7. Now that you have this data block copied into your clipboard, you are ready to paste it into the "[Postman JSON to CSV](https://github.com/whitelotusapps/postman_json_to_csv)" app.
+
+
 ***
 
 ## Educational Notes:
