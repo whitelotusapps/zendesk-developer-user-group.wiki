@@ -1,3 +1,5 @@
+This walkthrough assumes that you are already familiar with how to create and successfully execute an API request in Postman. If you need assistance with that, you may find the [resources available from our previous meeting](https://github.com/whitelotusapps/zendesk-developer-user-group/wiki/2023-05-26-Zendesk-Developer-User-Group-Developer-Tools-Postman) helpful.
+
 NOTES: 
 - The inspiration, and foundation of the code for this, was obtained from [this article](https://medium.com/@hoshea.r/zendesk-api-user-report-pagination-with-postman-a1f50ad8ad2b) by Hoshea R, written on 2020-01-27. I have made various adaptations to the code, with the primary one being the collection of all of the returned keys from an API request.
 
@@ -6,50 +8,135 @@ NOTES:
 ## Postman Setup
 
 1. Create a new folder inside of Postman, and feel free to call it whatever you would like
-2. Create a new GET request
+2. Create a new GET request for the API endpoint you wish to pull data from
+    - Feel free to call this request whatever you would like. In my example, I named my request "Initial Request"
 
-```
-// We create a constant variable called "jsonDAta" and the value of that variable contains the JSON response from the initial Postman API request.
-const jsonData = pm.response.json();
+3. On the request you just created, click on the "**Pre-request Script**" tab
+    - Type in ```pm.globals.clear();``` into the body of the "Pre-request Script" tab (see below)
 
-// We check to see if the initial JSON response contains a URL for a subsequent page of results.
-// !== null means "not equal", meaning, if the value for the links.next key is not equal to null, then perform the next lines of code.
-if(jsonData.links.next !== null){
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/01%20-%202023-06-23%20-%20Postman%20Setup%20-%20Initial%20Request%20-%20Pre-Request%20Script.png)
 
-// If the above condition is true, then this means that there IS a subsequent page of results
-// We first set a global variable called "nextRequestUrl", and we set the value of that variable to the URL of the next page of results
-pm.globals.set('nextRequestUrl', jsonData.links.next);
+4. Next, click on the "**Tests**" tab, and copy and paste the entire below code block in to the body of the "**Tests**" tab
 
-// We then tell Postman to set the next API request to "NextRequest", which is a variable that we use within Postman, and it is used in the second API call within the folder.
-postman.setNextRequest('NextRequest');
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/02%20-%202023-06-23%20-%20Postman%20Setup%20-%20Initial%20Request%20-%20Tests.png)
 
-// If the above IF statement is False, and the links.next value IS null, then we tell Postman that there isn't a next request.
-} else {
+    Code block for the "**Tests**" tab:
 
-postman.setNextRequest(null);
+	```
+	// We create a constant variable called "jsonDAta" and the value of that variable contains the JSON response from the initial Postman API request.
+	const jsonData = pm.response.json();
 
-}
+	// We check to see if the initial JSON response contains a URL for a subsequent page of results.
+	// !== null means "not equal", meaning, if the value for the links.next key is not equal to null, then perform the next lines of code.
+	if(jsonData.links.next !== null){
 
-/*
-The below two lines of code are examples of how one would capture all of the keys for two different API queries.
+	// If the above condition is true, then this means that there IS a subsequent page of results
+	// We first set a global variable called "nextRequestUrl", and we set the value of that variable to the URL of the next page of results
+	pm.globals.set('nextRequestUrl', jsonData.links.next);
 
-1. We set a variable called "body" and the value of that variable are all of the key/value pairs that are returned from the API request
-2. The first example is how one would obtain all of the data for all of the ticket fields
-3. The second example is how one would obtain all of the data for all of the users
-*/
+	// We then tell Postman to set the next API request to "NextRequest", which is a variable that we use within Postman, and it is used in the second API call within the folder.
+	postman.setNextRequest('NextRequest');
 
-//var body = Object.keys(jsonData.ticket_fields).map(key => ({ [key]: jsonData.ticket_fields[key] }));
-var body = Object.keys(jsonData.users).map(key => ({ [key]: jsonData.users[key] }));
+	// If the above IF statement is False, and the links.next value IS null, then we tell Postman that there isn't a next request.
+	} else {
 
-// We can uncomment the below line for troubleshooting. The below line will log the value of the "body" variable to the console if we need to take a look at what that value is. Otherwise, we leave it commented out, with the assumption that the body contains the expected values.
-//console.log(body)
+	postman.setNextRequest(null);
 
-// We take the body variable and we turn it into a JSON object by using the JSON.stringify function
-// We store the JSON object into the "Results" global variable
-pm.globals.set('Results', JSON.stringify(body));
-```
+	}
 
-It is important to note that the **.ticket_fields** and **.users** represent the parent key that is within the JSON response that is returned by Zendesk.
+	/*
+	The below two lines of code are examples of how one would capture all of the keys for two different API queries.
+
+	1. We set a variable called "body" and the value of that variable are all of the key/value pairs that are returned from the API request
+	2. The first example is how one would obtain all of the data for all of the ticket fields
+	3. The second example is how one would obtain all of the data for all of the users
+	4. Notice the difference between the two lines: jsonData.ticket_fields vs jsonData.users
+	*/
+
+	//var body = Object.keys(jsonData.ticket_fields).map(key => ({ [key]: jsonData.ticket_fields[key] }));
+	var body = Object.keys(jsonData.users).map(key => ({ [key]: jsonData.users[key] }));
+
+	// We can uncomment the below line for troubleshooting. The below line will log the value of the "body" variable to the console if we need to take a look at what that value is. Otherwise, we leave it commented out, with the assumption that the body contains the expected values.
+	//console.log(body)
+
+	// We take the body variable and we turn it into a JSON object by using the JSON.stringify function
+	// We store the JSON object into the "Results" global variable
+	pm.globals.set('Results', JSON.stringify(body));
+	```
+6. Click the **Save** button in the upper right hand corner for this request:
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/03%20-%202023-06-23%20-%20Postman%20Setup%20-%20Initial%20Request%20-%20Save%20Button.png)
+
+6. In your folder, create another GET request; this new request has specific requirements:
+   - Name this request: "**NextRequest**"
+      - Without the quotes
+   - The URL for this GET request must also be: **{{nextRequestUrl}}**
+   - See the screenshot below:
+
+    ![](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-06-23%20-%20Developer%20Tools%20-%20Postman%20-%20Pagination/04%20-%202023-06-23%20-%20Postman%20Setup%20-%20NextRequest%20-%20Name%20and%20URL.png)
+
+7. Next, click on the "**Tests**" tab, and copy and paste the entire below code block in to the body of the "**Tests**" tab
+    Code block for the "**Tests**" tab:
+
+	```
+	// We create a constant variable called "jsonDAta" and the value of that variable contains the JSON response from the initial Postman API request.
+	const jsonData = pm.response.json();
+
+	// We check to see if the initial JSON response contains a URL for a subsequent page of results.
+	// !== null means "not equal", meaning, if the value for the links.next key is not equal to null, then perform the next lines of code.
+	if(jsonData.links.next !== null){
+
+	// If the above condition is true, then this means that there IS a subsequent page of results
+	// We first set a global variable called "nextRequestUrl", and we set the value of that variable to the URL of the next page of results
+	pm.globals.set('nextRequestUrl', jsonData.links.next);
+
+	// We then tell Postman to set the next API request to "NextRequest", which is a variable that we use within Postman, and it is used in the second API call within the folder.
+	postman.setNextRequest('NextRequest');
+
+	// If the above IF statement is False, and the links.next value IS null, then we tell Postman that there isn't a next request.
+	} else {
+
+	postman.setNextRequest(null);
+
+	console.log(pm.globals.get('Results'));
+
+	}
+
+	/*
+	The below two lines of code are examples of how one would capture all of the keys for two different API queries.
+
+	1. We set a variable called "body" and the value of that variable are all of the key/value pairs that are returned from the API request
+	2. The first example is how one would obtain all of the data for all of the ticket fields
+	3. The second example is how one would obtain all of the data for all of the users
+	4. Notice the difference between the two lines: jsonData.ticket_fields vs jsonData.users
+	*/
+
+	//var body = Object.keys(jsonData.ticket_fields).map(key => ({ [key]: jsonData.ticket_fields[key] }));
+	var body = Object.keys(jsonData.users).map(key => ({ [key]: jsonData.users[key] }));
+
+	// We can uncomment the below line for troubleshooting. The below line will log the value of the "body" variable to the console if we need to take a look at what that value is. Otherwise, we leave it commented out, with the assumption that the body contains the expected values.
+	//console.log(body)
+
+	//We create a variable called "results" and we store the contents from the global variable called "Results". 
+	//The global variable "Results" is what was populated from the initial request.
+	var results = JSON.parse(pm.globals.get('Results'))
+
+	// We take the results from the initial request, and we concate the results from this request (which is the NextRequest)
+	results = results.concat(body);
+
+	// We take the concatenated results variable and we turn it into a JSON object by using the JSON.stringify function
+	// We store the JSON object into the "Results" global variable
+	// This is how we "add to" the global Results variable, which is read in, and appended to, each time the NextRequest API request is executed
+	pm.globals.set('Results', JSON.stringify(results));
+	```
+
+
+
+
+***
+
+## Educational Notes:
+It is important to note that the jsonData.**ticket_fields** and jsonData.**users** represent the parent key that is within the JSON response that is returned by Zendesk.
 
 For example, when one executes an API call to this Zendesk endpoint: ```/api/v2/ticket_fields?page[size]=100```
 
@@ -134,5 +221,7 @@ With the results looking similar to below, and note how "**users**" is the paren
             }
         }
 ```
+
+***
 
 
