@@ -48,5 +48,8 @@ Outline:
     - Base64 Encoding and Decoding API Key.
     - Pagination in Postman
 
+## Transcript
+## Transcript
+* [2023-04-28 - Zendesk Developer User Group - ZCLI & Custom Demo App - Transcript PDF](https://github.com/whitelotusapps/zendesk-developer-user-group/blob/main/Meetings/2023-04-28%20-%20ZCLI%20and%20Custom%20App%20Demo/Transcript/Recording%2028%20Apr%202023%2C%2013_03%20PM%20-%2000_48_02.pdf)
 ## Link to Repo
 [ZCLI & Custom App Demo](https://github.com/whitelotusapps/zendesk-developer-user-group/tree/main/Meetings/2023-04-28%20-%20ZCLI%20and%20Custom%20App%20Demo)
